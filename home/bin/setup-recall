@@ -1,20 +1,18 @@
 #!/usr/bin/env bash
 # Bootstrap the Karpathy LLM-wiki recall stack on a fresh machine.
 # Idempotent: safe to re-run. Run AFTER `dotfiles init` (needs brew, stow, mise,
-# and the symlinked ~/.claude + launchd plist already in place).
+# and the symlinked ~/.claude already in place).
 #
 #   ~/bin/setup-recall
 #
 # Sets up: mise Node 26, qmd (npm global), the vault clone, the qmd "vault"
-# collection, the first index build, the reindex launchd job, and the Skills repo.
+# collection, the first index build, and the Skills repo.
 set -euo pipefail
 
 VAULT_DIR="${HOME}/obsidian-vault-kriscard"
 VAULT_REMOTE="https://github.com/kriscard/obsidian-vault-kriscard.git"
 SKILLS_DIR="${HOME}/projects/Skills"
 SKILLS_REMOTE="https://github.com/kriscard/Skills.git"
-PLIST_LABEL="com.kriscard.qmd-reindex"
-PLIST="${HOME}/Library/LaunchAgents/${PLIST_LABEL}.plist"
 
 # Homebrew provides mise; keep QMD's native modules on its installation runtime.
 export PATH="/opt/homebrew/bin:${PATH}"
@@ -69,19 +67,7 @@ step "initial index (update + embed)"
 "${SCRIPT_DIR}/qmd-reindex"
 ok "index built (log: ~/.cache/qmd/reindex.log)"
 
-# 6. Reindex launchd job ----------------------------------------------------
-step "reindex schedule"
-[ -e "${PLIST}" ] || die "plist not symlinked at ${PLIST}. Run 'dotfiles stow' first."
-if launchctl list 2>/dev/null | grep -q "${PLIST_LABEL}"; then
-  ok "launchd job loaded"
-else
-  launchctl bootstrap "gui/$(id -u)" "${PLIST}" 2>/dev/null \
-    || launchctl load -w "${PLIST}" 2>/dev/null \
-    || warn "could not load ${PLIST_LABEL}; load it manually"
-  ok "launchd job loaded"
-fi
-
-# 7. Skills repo + symlinks -------------------------------------------------
+# 6. Skills repo + symlinks -------------------------------------------------
 step "Skills repo"
 if [ -d "${SKILLS_DIR}/.git" ]; then
   ok "Skills already cloned"
@@ -96,7 +82,7 @@ else
   warn "link-skills.sh not found/executable in ${SKILLS_DIR}/scripts"
 fi
 
-# 8. Smoke test -------------------------------------------------------------
+# 7. Smoke test -------------------------------------------------------------
 step "smoke test"
 if mise exec node@26.12.1 -- "$QMD_BIN" query "react" --json -n 1 2>/dev/null | grep -q '"score"'; then
   ok "recall works: qmd returns hits over the vault"

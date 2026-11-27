@@ -56,9 +56,8 @@ secrets.fish
 config/environment.d/secrets.conf
 state.yml
 
-# SSH: only the client config is tracked; never track actual keys
-home/.ssh/*
-!home/.ssh/config
+# SSH configuration and keys are machine-local.
+/home/.ssh/
 
 home/.gitconfig-work
 
