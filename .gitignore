@@ -107,3 +107,4 @@ home/.claude/hooks/__pycache__/
 !home/.claude/output-styles/**
 
 home/.config/herdr/session.json
+home/.config/rex/project-agent
