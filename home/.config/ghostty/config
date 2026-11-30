@@ -6,7 +6,7 @@
 config-file =  ~/.dotfiles/home/.config/ghostty/local-config/config
 
 # Theme Configuration
-theme = dark:Catppuccin Macchiato,light:Catppuccin Latte
+theme = dark:catppuccin-macchiato.conf,light:Catppuccin Latte
 
 # =============================================================================
 # FONTS & APPEARANCE
