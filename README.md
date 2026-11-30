@@ -172,6 +172,7 @@ and rollback procedure.
 - **Neovim**: Lua config mostly for Frontend/Full-Stack developer LSP
 - **Tmux**: Session management with vim keybindings
 - **Terminal**: Kitty/Ghostty with Catppuccin Macchiato theme
+- **Rex**: [Project sessions for Pi and Claude Code, keybindings, and iPhone access](docs/rex.md). Rex includes its own [Macchiato palette](home/.config/rex/themes/catppuccin-macchiato.conf), sourced from [Catppuccin](https://github.com/catppuccin/ghostty/blob/main/themes/catppuccin-macchiato.conf).
 - **Shell**: Zsh
 
 ### Modern CLI Tools
