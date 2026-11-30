@@ -84,6 +84,7 @@ home/zsh/zsh.d/99-local.zsh
 
 # Machine-local configs
 home/.config/ghostty/local-config/config
+home/.config/rex/kriscard/local.lua
 home/.config/kitty/*.icns
 
 # Binary files (should not be in dotfiles)

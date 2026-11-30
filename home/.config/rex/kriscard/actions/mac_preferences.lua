@@ -18,6 +18,14 @@ rex.action{
     set("notifications.activity.tab_activity", true)
     set("notifications.activity.dock_badge", true)
     set("notifications.activity.sounds", false)
+  end,
+}
+
+-- Separate because client.theme.import adds a new copy on every run.
+rex.action{
+  name = "import_mac_theme",
+  title = "Import Mac Terminal Theme",
+  run = function()
     rex.client.queue("client.theme.import", {
       path = (os.getenv("XDG_CONFIG_HOME") or (os.getenv("HOME") .. "/.config"))
         .. "/rex/themes/" .. settings.theme .. ".conf",
