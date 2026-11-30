@@ -5,7 +5,7 @@ local agents = {
 }
 local editor = { name = "editor", command = "nvim +GoToFile" }
 local terminal = { name = "terminal" }
-local development = { editor, { name = "lazygit", command = "lazygit" }, agents }
+local development = { { name = "agent", command = agents.command }, editor }
 local shells = { terminal, { name = "scratch" }, agents }
 
 return {
@@ -25,6 +25,6 @@ return {
   { group = "Personal", name = "Projects 📂", cwd = "~/projects/", tabs = shells },
   { group = "Personal", name = "Skills 🤖", cwd = "~/projects/Skills/", tabs = development },
 
-  { group = "Work", name = "Roofr dev 👨‍💻", cwd = "~/Code/roofr-dev/roofr/", tabs = { editor, { name = "roofr-dev", command = "yarn dev" }, agents } },
+  { group = "Work", name = "Roofr dev 👨‍💻", cwd = "~/Code/roofr-dev/roofr/", tabs = { editor, { name = "roofr-dev", command = "cd .." }, agents } },
   { group = "Work", name = "Skills work 🤖", cwd = "~/Code/Skills/", tabs = development },
 }
