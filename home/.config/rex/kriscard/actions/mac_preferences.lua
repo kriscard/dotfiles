@@ -11,6 +11,8 @@ rex.action{
     set("interface.toolbar.layout", "left")
     set("terminal.typography.font", settings.font)
     set("terminal.typography.size", settings.font_size)
+    set("terminal.typography.line_height", settings.line_height)
+    set("terminal.advanced_fonts.smoothing", true)
     set("terminal.advanced_fonts.fallback_fonts", settings.fallback_font)
     set("terminal.advanced_fonts.ligatures", true)
     set("interface.pane_padding.horizontal", 8)

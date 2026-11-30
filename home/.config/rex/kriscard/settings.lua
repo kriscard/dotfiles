@@ -4,6 +4,8 @@ local settings = {
   font = "MonoLisaCode",
   fallback_font = "Symbols Nerd Font",
   font_size = 14,
+  -- Percent added to the default cell height; approximates Ghostty's adjust-cell-height = 2.
+  line_height = 10,
 }
 
 -- Machine-local overrides (gitignored); a missing file is fine, a broken one should error.
