@@ -2,7 +2,7 @@ return {
 	"christoomey/vim-tmux-navigator",
 	lazy = false,
 	init = function()
-		-- Keep navigation under one set of mappings for Herdr and tmux.
+		-- Keep navigation under one set of mappings for the supported multiplexers.
 		vim.g.tmux_navigator_no_mappings = 1
 	end,
 	config = function()
@@ -40,6 +40,11 @@ return {
 				})
 			elseif vim.env.TMUX and vim.env.TMUX ~= "" then
 				pcall(vim.cmd, "TmuxNavigate" .. target.tmux)
+			elseif vim.env.REX_BLOCK and vim.env.REX_BLOCK ~= "" then
+				local output = vim.fn.system({ "rex", "focus", "-s", vim.env.REX_BLOCK, direction })
+				if vim.v.shell_error ~= 0 then
+					vim.notify(vim.trim(output), vim.log.levels.WARN)
+				end
 			end
 		end
 
