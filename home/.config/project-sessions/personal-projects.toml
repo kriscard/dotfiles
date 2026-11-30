@@ -1,0 +1,14 @@
+name = "Projects 📂"
+description = "Imported from sesh Personal sessions"
+group = "Personal"
+working_dir = "~/projects/"
+
+[[tabs]]
+name = "terminal"
+
+[[tabs]]
+name = "scratch"
+
+[[tabs]]
+name = "agents"
+command = "~/bin/project-agent"

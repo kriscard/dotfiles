@@ -1,0 +1,15 @@
+name = "Playground 🧪"
+description = "Imported from sesh Personal sessions"
+group = "Personal"
+working_dir = "~/projects/playground/"
+
+[[tabs]]
+name = "editor"
+command = "nvim +GoToFile"
+
+[[tabs]]
+name = "terminal"
+
+[[tabs]]
+name = "agents"
+command = "~/bin/project-agent"

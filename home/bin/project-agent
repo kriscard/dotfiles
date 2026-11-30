@@ -1,0 +1,8 @@
+#!/bin/sh
+# Run in the project tab's login environment so it sees host-installed tools.
+for agent in pi claude; do
+    if command -v "$agent" >/dev/null 2>&1; then
+        exec "$agent" "$@"
+    fi
+done
+printf '%s\n' 'Neither pi nor claude is on PATH. This tab is available as a shell.' >&2

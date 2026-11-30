@@ -1,0 +1,16 @@
+name = "Job Radar 👨‍💻"
+description = "Job finder with AI side project"
+group = "Personal"
+working_dir = "~/projects/job-radar/"
+
+[[tabs]]
+name = "editor"
+command = "nvim +GoToFile"
+
+[[tabs]]
+name = "lazygit"
+command = "git pull && lazygit"
+
+[[tabs]]
+name = "agents"
+command = "~/bin/project-agent"

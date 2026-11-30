@@ -1,0 +1,16 @@
+name = "Roofr dev 👨‍💻"
+description = "Imported from sesh Work sessions"
+group = "Work"
+working_dir = "~/Code/roofr-dev/roofr/"
+
+[[tabs]]
+name = "editor"
+command = "nvim +GoToFile"
+
+[[tabs]]
+name = "roofr-dev"
+command = "git pull && yarn dev"
+
+[[tabs]]
+name = "agents"
+command = "~/bin/project-agent"
