@@ -1,9 +1,7 @@
 local leader = require("kriscard.settings").prefix
 local prefix = leader .. ">"
 
-for _, key in ipairs({ leader, "a" }) do
-  rex.bind(prefix .. key, "pane.send_key", { key = leader })
-end
+rex.bind(prefix .. leader, "pane.send_key", { key = leader })
 rex.bind(prefix .. "shift+\\", "pane.split", { direction = "right" }) -- US layout: |
 rex.bind(prefix .. "\\", "pane.split", { direction = "down" })
 rex.bind(prefix .. "c", "client.tab.new")
@@ -25,6 +23,10 @@ rex.bind(prefix .. "e", "session.switch")
 rex.bind(prefix .. "d", "session.close")
 rex.bind("cmd+k", "open_project")
 rex.bind(prefix .. "shift+a", "open_project_agent")
+rex.bind(prefix .. "a", "annotate_last")
+rex.bind(prefix .. "ctrl+o", "annotate_newest")
+rex.bind(prefix .. "o", "annotate_open")
+rex.bind(prefix .. "shift+t", "annotate_terminal")
 
 rex.mode("resize", { exclusive = true })
 rex.bind(prefix .. "shift+r", "client.mode.enter", { name = "resize" })
