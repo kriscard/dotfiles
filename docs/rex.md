@@ -2,6 +2,14 @@
 
 Run Pi or Claude Code **on the project host**. Reopen the same Rex session on your Mac or iPhone to check on it. Opening another agent starts another process; it does not attach to the first one.
 
+## Work with Pi from Neovim
+
+Start `pi` in the project's agent tab. Use your installed skills directly, including `/skill:kriscard-mode` for engineering work and `/skill:kstack-orchestrator` for explicit delegation.
+
+In Neovim, use `Space vr` or `Space va` to copy a relative or absolute file reference. Select code and press `Space vf` to copy a fenced excerpt. `Space vs` previews a reference or selection and pastes it into a Rex block without submitting. Confirm the target is running Pi before pasting.
+
+After external edits, `Space vc` checks clean buffers for changes. `Space vq` imports a file of `path:line:column: finding` lines into quickfix. Use Git-relative paths and navigate with `]q` and `[q`.
+
 ## Set up a host
 
 1. Install Rex and the agent on that host. Make sure `pi` or `claude` works in a fresh login shell. On Mac, if `rex` isn't on PATH and you installed Rex in `/Applications`, link the bundled CLI once (`~/.local/bin` is on PATH in these dotfiles):
